@@ -100,6 +100,21 @@ An unknown or modified executable is rejected without being changed. Game
 updates can move the patch location, so a future build may require a new
 reviewed compatibility profile.
 
+**Elden Ring 1.17.2 / Regulation 1.17.3 is not yet verified by this project.**
+Compatibility tracking and the reported executable hash are in [issue #4](https://github.com/IgnazioDS/elden-ring-crossover-ultrawide/issues/4).
+
+## Community adaptations
+
+[kidtangerine's Samsung Odyssey Neo G9 edition](https://github.com/kidtangerine/elden-ring-ultrawide-crossover-neo-g9)
+builds on this project with 32:9 resolution handling, vignette and animation
+adjustments, screen detection, and Steam launch handling. Its author reports
+testing on an M5 Max with a 57-inch Neo G9; see the fork for its supported
+builds and installation instructions. This project's verified 21:9 setup
+and the fork's reported 32:9 setup are separate compatibility records.
+
+Thanks to kidtangerine for the extension, attribution, and detailed
+[integration notes](https://github.com/IgnazioDS/elden-ring-crossover-ultrawide/issues/3).
+
 ## How the safe launch works
 
 ```text
