@@ -59,7 +59,7 @@ Both images are real CrossOver captures from the tested setup—no mockups.
 ### Requirements
 
 - A legitimate Steam copy of Elden Ring installed inside a CrossOver bottle
-- Elden Ring **1.17.1** with a clean Steam executable
+- Elden Ring **1.17.1 or 1.17.2** with a clean Steam executable
 - CrossOver 26.x on macOS; tested on Apple silicon
 - The game fully closed during installation
 
@@ -90,8 +90,9 @@ required.
 
 | Component | Verified value |
 |---|---|
-| Elden Ring | Steam build 1.17.1 |
-| Clean `eldenring.exe` SHA-256 | `1a3547101327f65d0c76da2f9190ac0aa66871ea42bae2aecc61e11a8b597891` |
+| Elden Ring | Steam builds 1.17.1 and 1.17.2 |
+| Clean `eldenring.exe` SHA-256 (1.17.1) | `1a3547101327f65d0c76da2f9190ac0aa66871ea42bae2aecc61e11a8b597891` |
+| Clean `eldenring.exe` SHA-256 (1.17.2) | `f9118fea2cfd8fa3901e8060bfadb1552cb2471771ded8a5b662c4e298ffb328` |
 | CrossOver | 26.3 |
 | macOS hardware | Apple silicon, tested on M2 Pro |
 | Display | 3440×1440 at 21:9 |
@@ -100,8 +101,10 @@ An unknown or modified executable is rejected without being changed. Game
 updates can move the patch location, so a future build may require a new
 reviewed compatibility profile.
 
-**Elden Ring 1.17.2 / Regulation 1.17.3 is not yet verified by this project.**
-Compatibility tracking and the reported executable hash are in [issue #4](https://github.com/IgnazioDS/elden-ring-crossover-ultrawide/issues/4).
+For 1.17.2, the clean executable hash and unique patch signature/offset were
+verified locally. A cold-launch and in-game ultrawide test on this build are
+still needed before claiming full end-to-end verification. See
+[issue #4](https://github.com/IgnazioDS/elden-ring-crossover-ultrawide/issues/4).
 
 ## Community adaptations
 
@@ -122,17 +125,19 @@ Normal CrossOver icon
         ↓
 Private bottle-local URL protocol
         ↓
-Validate clean 1.17.1 byte signature
+Validate clean 1.17.1 or 1.17.2 byte signature
         ↓
 Copy → patch one branch byte → launch temporary executable
         ↓
 Wait for exit → delete temporary and staging files
 ```
 
-The launcher validates six bytes at offset `0x19ED05E`, copies the clean game,
-and changes only the branch byte from `74` to `EB` in the temporary copy. A
-named Windows mutex prevents concurrent patch sessions. Failures are logged
-and leave the installed Steam file untouched.
+The launcher selects a profile using the clean executable's SHA-256, then
+validates six bytes at `0x19ED05E` for 1.17.1 or `0x19EE74E` for 1.17.2. It
+copies the clean game and changes only the branch byte from `74` to `EB` in the
+temporary copy. The 1.17.2 signature occurs once in the locally inspected
+binary. A named Windows mutex prevents concurrent patch sessions. Failures
+are logged and leave the installed Steam file untouched.
 
 ## Steam saves, Cloud and achievements
 
