@@ -48,7 +48,7 @@ require_supported_game "$BOTTLE_PATH"
 ensure_game_closed "$BOTTLE_PATH"
 
 launcher_hash=$(shasum -a 256 "$ROOT/dist/EldenRingUltrawideLauncher.exe" | awk '{print $1}')
-expected_launcher_hash='1506f0c7d661915bf859b1694364d56c825775d7c229f8b6b982f38cc3527543'
+expected_launcher_hash='ca163253fc488b1db821703307f494ec552f3da47e9c2325cacd44e504fd0418'
 [ "$launcher_hash" = "$expected_launcher_hash" ] || fail 'Bundled launcher checksum mismatch; obtain a clean repository copy.'
 
 timestamp=$(date '+%Y%m%d-%H%M%S')

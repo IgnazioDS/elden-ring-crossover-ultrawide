@@ -112,8 +112,15 @@ require_supported_game()
 {
     game_executable="$1/$GAME_RELATIVE/eldenring.exe"
     actual_hash=$(shasum -a 256 "$game_executable" | awk '{print $1}')
-    supported_hash='1a3547101327f65d0c76da2f9190ac0aa66871ea42bae2aecc61e11a8b597891'
-    [ "$actual_hash" = "$supported_hash" ] || fail "Unsupported or modified eldenring.exe (SHA-256: $actual_hash). Steam-verify the game or wait for a patch-profile update."
+    case "$actual_hash" in
+        1a3547101327f65d0c76da2f9190ac0aa66871ea42bae2aecc61e11a8b597891)
+            ;; # Elden Ring 1.17.1
+        f9118fea2cfd8fa3901e8060bfadb1552cb2471771ded8a5b662c4e298ffb328)
+            ;; # Elden Ring 1.17.2
+        *)
+            fail "Unsupported or modified eldenring.exe (SHA-256: $actual_hash). Steam-verify the game or wait for a patch-profile update."
+            ;;
+    esac
 }
 
 ensure_game_closed()
